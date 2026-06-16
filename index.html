@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>父亲节快乐</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700;900&family=Ma+Shan+Zheng&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px;overflow-x:hidden}
+body{
+  font-family:'Noto Serif SC',serif;color:#2D2A26;
+  -webkit-font-smoothing:antialiased;cursor:none;
+  background:#3A3028;
+}
+/* Custom cursor - sheep */
+.cursor{
+  position:fixed;z-index:9999;pointer-events:none;
+  font-size:2rem;line-height:1;
+  transform:translate(-50%,-50%);
+  transition:font-size .3s;
+  animation:sheep-walk .6s ease-in-out infinite;
+}
+@keyframes sheep-walk{0%,100%{transform:translate(-50%,-50%) rotate(0deg)}25%{transform:translate(-50%,-52%) rotate(-3deg)}75%{transform:translate(-50%,-48%) rotate(3deg)}}
+.cursor.hover{font-size:2.8rem}
+/* Scroll progress */
+.scroll-progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,transparent,#B89868);z-index:99;transition:width .1s;pointer-events:none}
+/* Floating ink particles */
+.ink-particle{position:fixed;pointer-events:none;z-index:1;border-radius:50%;background:radial-gradient(circle,rgba(139,105,20,.15) 0%,transparent 70%);animation:ink-float linear infinite}
+@keyframes ink-float{0%{transform:translateY(105vh) scale(0);opacity:0}10%{opacity:1}90%{opacity:.5}100%{transform:translateY(-10vh) scale(1.5);opacity:0}}
+
+.bg-layer{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-size:cover;background-position:center;
+}
+.bg-1{
+  background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80&fit=crop');
+  opacity:.55;filter:saturate(.5) contrast(.85) brightness(1.1);
+}
+.bg-2{
+  background-image:url('https://images.unsplash.com/photo-1528164344705-47542687000d?w=1920&q=80&fit=crop');
+  opacity:.4;filter:saturate(.4) contrast(.8) brightness(1.15);
+  mix-blend-mode:overlay;
+}
+.bg-wash{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:linear-gradient(180deg,
+    rgba(240,232,218,.75) 0%,
+    rgba(235,225,208,.7) 30%,
+    rgba(225,212,190,.7) 60%,
+    rgba(215,200,178,.75) 100%);
+}
+.bg-wash2{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse at 70% 20%,rgba(255,245,228,.3) 0%,transparent 50%),
+    radial-gradient(ellipse at 30% 60%,rgba(245,235,220,.2) 0%,transparent 40%);
+}
+
+#entry-overlay{
+  position:fixed;inset:0;z-index:999;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,rgba(235,225,210,.94) 0%,rgba(225,215,198,.95) 100%);
+  transition:opacity .6s,visibility .6s;
+  cursor:auto;
+}
+#entry-overlay.off{opacity:0;visibility:hidden;pointer-events:none}
+.entry-box{text-align:center}
+.entry-btn{
+  width:140px;height:140px;border-radius:50%;cursor:pointer;
+  border:1.5px solid rgba(150,120,80,.4);background:transparent;
+  font-family:'Ma Shan Zheng',cursive;font-size:2.8rem;color:#5C4A3A;
+  transition:all .5s;margin-bottom:24px;position:relative;
+  box-shadow:0 0 0 8px rgba(180,150,110,.04),0 0 0 16px rgba(180,150,110,.02);
+}
+.entry-btn::after{content:'';position:absolute;inset:-2px;border-radius:50%;border:1px solid rgba(150,120,80,.15);pointer-events:none}
+.entry-btn:hover{background:rgba(160,130,90,.06);border-color:rgba(160,130,90,.55);transform:scale(1.05);box-shadow:0 0 0 12px rgba(180,150,110,.07),0 0 0 24px rgba(180,150,110,.04)}
+.entry-btn:active{transform:scale(.97)}
+.entry-hint{font-size:.8rem;color:#9B8B78;letter-spacing:.3em}
+
+.container{max-width:720px;margin:0 auto;padding:0 28px;position:relative;z-index:2}
+.section{padding:80px 0}
+.label{
+  font-family:'Jost',sans-serif;font-size:.62rem;font-weight:300;
+  letter-spacing:.4em;color:#8A7B68;text-transform:uppercase;margin-bottom:14px;
+  display:flex;align-items:center;gap:10px;
+}
+.label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(155,123,80,.12),transparent)}
+h2{font-size:clamp(1.5rem,3.5vw,2.2rem);font-weight:600;line-height:1.4;margin-bottom:6px;color:#2D2A26}
+h2 em{font-style:normal;color:#9B7B50;position:relative}
+h2 em::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:1px;background:rgba(155,123,80,.2)}
+.divider{width:60px;height:1px;margin-bottom:22px;background:linear-gradient(90deg,transparent,rgba(155,123,80,.25),rgba(200,170,120,.3),rgba(155,123,80,.25),transparent)}
+
+.card{
+  background:linear-gradient(180deg,rgba(255,253,249,.85) 0%,rgba(250,246,236,.78) 100%);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border:1.5px solid rgba(180,155,115,.25);padding:26px 22px;
+  box-shadow:0 3px 18px rgba(0,0,0,.03),inset 0 0 0 1px rgba(255,255,255,.35);
+  transition:transform .45s,box-shadow .45s,border-color .45s;
+  position:relative;overflow:visible;
+}
+/* Default corners */
+.card::before{
+  content:'';position:absolute;top:-1px;left:-1px;
+  width:22px;height:22px;
+  border-top:2.5px solid #B89868;border-left:2.5px solid #B89868;
+  border-radius:3px 0 0 0;pointer-events:none;transition:all .4s;
+}
+.card::after{
+  content:'';position:absolute;bottom:-1px;right:-1px;
+  width:22px;height:22px;
+  border-bottom:2.5px solid #B89868;border-right:2.5px solid #B89868;
+  border-radius:0 0 3px 0;pointer-events:none;transition:all .4s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(0,0,0,.06),inset 0 0 0 1px rgba(255,255,255,.4);border-color:rgba(184,152,104,.4)}
+.card:hover::before,.card:hover::after{width:28px;height:28px;border-color:#C4A46C;border-width:3px}
+/* 3D tilt */
+.card.tilt-enabled{transform-style:preserve-3d;perspective:800px}
+
+/* ── Creative Card Shapes ── */
+/* Bento: hexagon clip */
+.bento .card{
+  clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px);
+  border-radius:0;border:none;
+  box-shadow:0 3px 18px rgba(0,0,0,.03),inset 0 0 0 1px rgba(255,255,255,.3);
+}
+.bento .card::before,.bento .card::after{display:none}
+/* Badge: circle */
+.badge-grid .card{
+  border-radius:50%;width:100%;aspect-ratio:1;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:14px 8px;
+}
+.badge-grid .card::before,.badge-grid .card::after{display:none}
+/* Stats: large pill */
+.stat-block{
+  border-radius:50px!important;
+}
+.stat-block::before{top:4px;left:12px;width:16px;height:16px;border-radius:50% 0 0 0}
+.stat-block::after{bottom:4px;right:12px;width:16px;height:16px;border-radius:0 0 50% 0}
+/* Care: soft cloud shape */
+.care-grid .card{
+  border-radius:40% 60% 50% 50% / 30% 40% 60% 70%;
+}
+.care-grid .card::before,.care-grid .card::after{display:none}
+/* Feature items: speech-bubble left-point */
+.feat-item{
+  clip-path:polygon(0 12px,16px 0,100% 0,100% calc(100% - 12px),calc(100% - 16px) 100%,0 100%);
+}
+.feat-item::before,.feat-item::after{display:none}
+/* Flip: keep rect with decorative border */
+.flip-wrap .front{
+  clip-path:polygon(0 12px,12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px));
+}
+.flip-wrap .back{
+  clip-path:polygon(0 12px,12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px));
+}
+
+.hero-section{min-height:85vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative}
+.hero-section::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:280px;height:280px;border-radius:50%;border:1px solid rgba(180,160,130,.08);pointer-events:none}
+.hero-section::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:200px;height:200px;border-radius:50%;border:1px solid rgba(180,160,130,.06);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(155,123,80,.18);border-radius:99px;padding:5px 18px;margin-bottom:24px;font-family:'Jost',sans-serif;font-size:.62rem;letter-spacing:.28em;color:#8A7B68;position:relative;z-index:1}
+.hero-badge .dot{width:5px;height:5px;background:#9B7B50;border-radius:50%}
+.hero-heading{font-family:'Ma Shan Zheng',cursive;font-size:clamp(2.8rem,6.5vw,4.5rem);font-weight:400;line-height:1.25;background:linear-gradient(160deg,#5A3D18,#9B7B50,#B89868);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;position:relative;z-index:1}
+.hero-sub{font-family:'Cormorant Garamond',serif;font-size:.95rem;font-style:italic;color:#9B8B78;margin-top:8px;position:relative;z-index:1}
+
+.marquee-wrap{overflow:hidden;white-space:nowrap;padding:18px 0;border-top:1px solid rgba(0,0,0,.04);border-bottom:1px solid rgba(0,0,0,.04);background:rgba(255,253,249,.4)}
+.marquee-inner{display:inline-block;animation:marquee 26s linear infinite;font-family:'Ma Shan Zheng',cursive;font-size:1.15rem;color:#A89070;letter-spacing:.1em}
+.marquee-inner span{margin:0 15px;color:rgba(155,123,80,.15)}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.bento .col2{grid-column:span 2}
+.bento .n{font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:#9B7B50;line-height:1;margin-bottom:8px;font-weight:300}
+.bento .card{padding:26px 22px}
+.bento h3{font-size:.95rem;font-weight:600;margin:4px 0 3px}
+.bento p{font-size:.8rem;color:#6B6560;line-height:1.7}
+.bento .ic{font-size:1.6rem;margin-bottom:4px;display:block;opacity:.8}
+.tag-row{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.tag{padding:3px 10px;border-radius:99px;font-size:.63rem;font-weight:500}
+.tg{background:rgba(155,123,80,.1);color:#9B7B50;border:1px solid rgba(155,123,80,.12)}
+.tgr{background:rgba(120,150,120,.1);color:#7B9B7B;border:1px solid rgba(120,150,120,.12)}
+
+.stats-bar{display:flex;gap:14px;margin-top:28px}
+.stat-block{flex:1;text-align:center;padding:24px 14px;overflow:visible}
+.stat-block::before{top:4px;left:12px;width:16px;height:16px;border-radius:50% 0 0 0}
+.stat-block::after{bottom:4px;right:12px;width:16px;height:16px;border-radius:0 0 50% 0}
+.stat-block .big{font-family:'Cormorant Garamond',serif;font-size:2.6rem;color:#9B7B50;line-height:1;font-weight:300}
+.stat-block .lbl{font-size:.7rem;color:#8A7B68;margin-top:6px;letter-spacing:.02em}
+
+.badge-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.badge-grid .card{
+  text-align:center;padding:16px 6px;overflow:visible;
+  clip-path:circle(42% at 50% 50%);
+  min-height:100px;
+}
+.badge-grid .card:hover{transform:scale(1.08)}
+.badge-grid .card::before,.badge-grid .card::after{display:none}
+.badge-grid .bi{font-size:1.8rem;display:block;margin-bottom:2px}
+.badge-grid .bl{font-size:.72rem;font-weight:600}
+.badge-grid .bs{font-size:.6rem;color:#8A7B68}
+
+.care-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.care-grid .card{text-align:center;padding:30px 16px 26px;overflow:visible}
+/* Color top borders on cloud shapes via box-shadow inset trick */
+.care-grid .card:nth-child(1){box-shadow:inset 0 3px 0 rgba(184,152,104,.4),0 3px 18px rgba(0,0,0,.03),inset 0 0 0 1px rgba(255,255,255,.35)}
+.care-grid .card:nth-child(2){box-shadow:inset 0 3px 0 rgba(138,184,138,.4),0 3px 18px rgba(0,0,0,.03),inset 0 0 0 1px rgba(255,255,255,.35)}
+.care-grid .card:nth-child(3){box-shadow:inset 0 3px 0 rgba(168,152,192,.4),0 3px 18px rgba(0,0,0,.03),inset 0 0 0 1px rgba(255,255,255,.35)}
+.care-grid .card::before,.care-grid .card::after{display:none}
+.care-grid .emoji{font-size:2.4rem;display:block;margin-bottom:12px}
+.care-grid h4{font-size:.9rem;font-weight:600;margin-bottom:4px}
+.care-grid p{font-size:.76rem;color:#6B6560;line-height:1.65}
+
+.flip-row{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.flip-wrap{perspective:1000px;height:280px;cursor:pointer}
+.flip-wrap .inner{position:relative;width:100%;height:100%;transition:transform .75s cubic-bezier(.4,0,.2,1);transform-style:preserve-3d}
+.flip-wrap.flipped .inner{transform:rotateY(180deg)}
+.flip-wrap .front,.flip-wrap .back{position:absolute;inset:0;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:24px}
+.flip-wrap .front{background:linear-gradient(135deg,rgba(255,253,249,.85) 0%,rgba(250,246,238,.8) 100%);border:1.5px solid rgba(180,155,115,.25);box-shadow:0 2px 16px rgba(0,0,0,.03),inset 0 1px 0 rgba(255,255,255,.5);overflow:visible}
+.flip-wrap .front::before{content:'';position:absolute;top:-1px;left:-1px;width:20px;height:20px;border-top:2.5px solid #B89868;border-left:2.5px solid #B89868;border-radius:3px 0 0 0;pointer-events:none}
+.flip-wrap .front::after{content:'';position:absolute;bottom:-1px;right:-1px;width:20px;height:20px;border-bottom:2.5px solid #B89868;border-right:2.5px solid #B89868;border-radius:0 0 3px 0;pointer-events:none}
+.flip-wrap .back{transform:rotateY(180deg);background:linear-gradient(135deg,rgba(250,244,236,.94) 0%,rgba(245,236,224,.9) 100%);border:1.5px solid rgba(155,123,80,.25);box-shadow:0 2px 16px rgba(0,0,0,.03)}
+.flip-wrap .back::before{content:'';position:absolute;top:10px;left:12px;width:10px;height:10px;background:#B84040;border-radius:2px;opacity:.4}
+.flip-wrap .f-ani{font-size:5.5rem;line-height:1;margin-bottom:10px;animation:float 2.5s ease-in-out infinite}
+.flip-wrap:nth-child(2) .f-ani{animation-delay:-1.2s}
+@keyframes float{0%,100%{transform:translateY(0)}40%{transform:translateY(-12px)}60%{transform:translateY(-5px)}}
+.flip-wrap .front h4{font-size:1.05rem;font-weight:600;color:#3D3733}
+.flip-wrap .front .t{font-size:.65rem;color:#8A7B68;margin-top:6px}
+.flip-wrap .back p{font-size:.9rem;color:#5C5752;line-height:1.9;text-align:center}
+.flip-wrap .back strong{color:#9B7B50}
+.seal{display:inline-block;width:28px;height:28px;line-height:28px;text-align:center;border:1.5px solid #B84040;border-radius:3px;color:#B84040;font-size:.65rem;font-weight:700;opacity:.7;flex-shrink:0}
+
+.feat-list{margin-top:4px}
+.feat-item{display:flex;align-items:flex-start;gap:18px;padding:20px 18px;transition:padding .3s,background .3s;border-radius:8px;cursor:default;background:rgba(255,253,249,.35);margin-bottom:6px;position:relative;overflow:visible;border:1px solid rgba(180,160,130,.08);box-shadow:0 1px 8px rgba(0,0,0,.015)}
+.feat-item::before{content:'';position:absolute;top:-1px;left:-1px;width:18px;height:18px;border-top:2.5px solid #B89868;border-left:2.5px solid #B89868;border-radius:3px 0 0 0;pointer-events:none;transition:all .3s}
+.feat-item::after{content:'';position:absolute;bottom:-1px;right:-1px;width:18px;height:18px;border-bottom:2.5px solid #B89868;border-right:2.5px solid #B89868;border-radius:0 0 3px 0;pointer-events:none;transition:all .3s}
+.feat-item:hover{background:rgba(255,253,249,.6);padding-left:22px}
+.feat-item:hover::before,.feat-item:hover::after{width:24px;height:24px;border-color:#C4A46C;border-width:3px}
+.feat-item .seal{flex-shrink:0}
+.feat-item h4{font-size:.9rem;font-weight:600;margin-bottom:3px}
+.feat-item p{font-size:.78rem;color:#6B6560;line-height:1.6}
+
+.closing{text-align:center;padding:110px 0 70px;position:relative}
+.closing::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(45deg);width:120px;height:120px;border:1px solid rgba(180,160,130,.06);pointer-events:none}
+.closing-tag{display:inline-block;font-family:'Jost',sans-serif;font-size:.6rem;letter-spacing:.35em;color:#8A7B68;border:1px solid rgba(155,123,80,.15);border-radius:99px;padding:5px 20px;margin-bottom:24px}
+.closing h2{font-family:'Ma Shan Zheng',cursive;font-size:clamp(2.2rem,5vw,3rem);font-weight:400;line-height:1.5}
+.closing h2 em{font-style:normal;color:#9B7B50}
+.closing .sub{font-size:.85rem;color:#6B6560;line-height:2.2;margin-top:14px}
+.closing .seal-row{display:flex;gap:10px;justify-content:center;margin-top:24px}
+.footer{text-align:center;padding:24px 0 44px}
+.footer p{font-size:.68rem;color:#A89888;letter-spacing:.22em}
+.footer::before{content:'';display:block;width:40px;height:1px;background:linear-gradient(90deg,transparent,rgba(155,123,80,.15),transparent);margin:0 auto 16px}
+
+/* Back button */
+.back-btn{
+  position:fixed;top:24px;left:24px;z-index:99;
+  width:44px;height:44px;border-radius:50%;
+  border:1.5px solid rgba(180,155,115,.3);background:rgba(255,253,249,.7);
+  cursor:pointer;font-size:1.2rem;color:#9B7B50;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .3s;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  opacity:0;animation:fadeIn .5s .8s forwards;
+}
+@keyframes fadeIn{to{opacity:1}}
+.back-btn:hover{background:rgba(255,253,249,.9);border-color:#B89868;transform:scale(1.08)}
+
+@media(max-width:640px){
+  .container{padding:0 16px}.section{padding:55px 0}
+  .bento{grid-template-columns:1fr}.bento .col2{grid-column:span 1}
+  .care-grid{grid-template-columns:1fr}.flip-row{grid-template-columns:1fr}.flip-wrap{height:240px}
+  .badge-grid{grid-template-columns:repeat(2,1fr)}.stats-bar{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-layer bg-1" id="bg1"></div>
+<div class="bg-layer bg-2" id="bg2"></div>
+<div class="bg-wash"></div>
+<div class="bg-wash2"></div>
+<div class="cursor" id="cursor">🐑</div>
+<div class="scroll-progress" id="scrollProgress"></div>
+<div id="inkContainer"></div>
+
+<div id="entry-overlay">
+  <div class="entry-box">
+    <button class="entry-btn" id="entryBtn">父</button>
+    <p class="entry-hint">轻 触 展 卷</p>
+  </div>
+</div>
+
+<div id="main-content">
+
+  <button class="back-btn" id="backBtn" title="返回">←</button>
+
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-badge"><span class="dot"></span> FATHER'S DAY 2026</div>
+      <h1 class="hero-heading">父亲节快乐</h1>
+      <p class="hero-sub">for the best dad in the universe</p>
+    </div>
+  </section>
+
+  <div class="marquee-wrap">
+    <div class="marquee-inner">
+      老爸最棒 <span>·</span> 工作能力强 <span>·</span> 赚钱一把手 <span>·</span> 家里顶梁柱 <span>·</span> 行走的百科全书 <span>·</span>
+      老爸最棒 <span>·</span> 工作能力强 <span>·</span> 赚钱一把手 <span>·</span> 家里顶梁柱 <span>·</span> 行走的百科全书 <span>·</span>
+    </div>
+  </div>
+
+  <section class="section"><div class="container">
+    <div class="label">壹 · 夸夸</div>
+    <h2>我<em>老爸</em>，真的超级厉害</h2><div class="divider"></div>
+    <div class="bento">
+      <div class="card col2"><div class="n">壹</div><h3>事业达人</h3><p>单位公认的业务标杆，什么难题到你手里都能搞定。"找你爸就对了"——同事原话。</p><div class="tag-row"><span class="tag tg">专业</span><span class="tag tg">靠谱</span></div></div>
+      <div class="card col2"><div class="n">贰</div><h3>赚钱能手</h3><p>别人还在观望，你已经抓住机会做成了。撑起一个家让我们过得安稳踏实——这本事不是谁都有的。</p><div class="tag-row"><span class="tag tgr">眼光准</span><span class="tag tgr">能力强</span></div></div>
+      <div class="card"><span class="ic">🧠</span><h3>全能导师</h3><p>修电器、理财、人情世故……什么都懂。</p></div>
+      <div class="card"><span class="ic">🏠</span><h3>家的支柱</h3><p>有你在，家就有了主心骨。</p></div>
+      <div class="card col2"><span class="ic">🏆</span><h3>全世界最好的老爸</h3><p>不接受任何反驳。满分认证，永久有效。</p></div>
+    </div>
+    <div class="stats-bar">
+      <div class="card stat-block"><div class="big">∞</div><div class="lbl">解决问题的能力</div></div>
+      <div class="card stat-block"><div class="big">100</div><div class="lbl">满分老爸评分</div></div>
+      <div class="card stat-block"><div class="big">#1</div><div class="lbl">心中永远第一</div></div>
+    </div>
+  </section>
+
+  <section class="section"><div class="container">
+    <div class="label">贰 · 标签</div>
+    <h2>别人眼中的<em>老爸</em></h2><div class="divider"></div>
+    <div class="badge-grid">
+      <div class="card"><span class="bi">💼</span><span class="bl">业务大牛</span><p class="bs">同事认证</p></div>
+      <div class="card"><span class="bi">🎯</span><span class="bl">决策高手</span><p class="bs">眼光精准</p></div>
+      <div class="card"><span class="bi">🔧</span><span class="bl">万能修理</span><p class="bs">啥都会修</p></div>
+      <div class="card"><span class="bi">📚</span><span class="bl">行走百科</span><p class="bs">问啥都懂</p></div>
+      <div class="card"><span class="bi">🛡️</span><span class="bl">靠谱担当</span><p class="bs">家人认证</p></div>
+      <div class="card"><span class="bi">💰</span><span class="bl">理财高手</span><p class="bs">稳中求胜</p></div>
+      <div class="card"><span class="bi">🏗️</span><span class="bl">顶梁柱</span><p class="bs">家的基石</p></div>
+      <div class="card"><span class="bi">👑</span><span class="bl">一家之主</span><p class="bs">绝对权威</p></div>
+    </div>
+  </section>
+
+  <section class="section"><div class="container">
+    <div class="label">叁 · 叮嘱</div>
+    <h2>工作再厉害，也<em>别太拼了</em></h2><div class="divider"></div>
+    <div class="care-grid">
+      <div class="card"><span class="emoji">🌙</span><h4>早点休息</h4><p>钱赚不完，身体最重要。该下班就下班，别老加班到最后一个。</p></div>
+      <div class="card"><span class="emoji">🍚</span><h4>好好吃饭</h4><p>再忙也好好吃饭，泡面外卖不是长久之计。多吃点好的，你值得！</p></div>
+      <div class="card"><span class="emoji">🌿</span><h4>出去走走</h4><p>周末别光窝着想工作，出去转转、钓鱼喝茶、找朋友聚聚。</p></div>
+    </div>
+  </section>
+
+  <section class="section"><div class="container">
+    <div class="label">肆 · 心语</div>
+    <h2>我和妹妹的<em>心里话</em></h2><div class="divider"></div>
+    <div class="flip-row">
+      <div class="flip-wrap" onclick="this.classList.toggle('flipped')"><div class="inner">
+        <div class="front"><span class="f-ani">🐤</span><h4>我的心里话</h4><p class="t">轻触翻转 →</p></div>
+        <div class="back"><span class="seal">心</span><p style="margin-top:10px">老爸，虽然平时嘴上不说<br>但你做的每一件事我都看在眼里<br>你的辛苦、你的付出<br><strong>谢谢你，我最棒的老爸 🐤</strong></p></div>
+      </div></div>
+      <div class="flip-wrap" onclick="this.classList.toggle('flipped')"><div class="inner">
+        <div class="front"><span class="f-ani">🐯</span><h4>妹妹的心里话</h4><p class="t">轻触翻转 →</p></div>
+        <div class="back"><span class="seal">念</span><p style="margin-top:10px">老爸，你是我的超级英雄<br>从小到大都是我最崇拜的人<br>工作厉害赚钱厉害什么都厉害<br><strong>我永远是你的小棉袄 🐯</strong></p></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="section"><div class="container">
+    <div class="label">伍 · 感念</div>
+    <h2>有些话当面不好意思说</h2><div class="divider"></div>
+    <div class="feat-list">
+      <div class="feat-item"><span class="seal">辛</span><div><h4>辛苦了</h4><p>这么多年打拼真的不容易，你的努力我们都看在眼里。</p></div></div>
+      <div class="feat-item"><span class="seal">榜</span><div><h4>你是我的榜样</h4><p>你用行动教会我什么是责任和坚持。</p></div></div>
+      <div class="feat-item"><span class="seal">幸</span><div><h4>做你的孩子很幸福</h4><p>这辈子最幸运的事，就是做了你的孩子。</p></div></div>
+      <div class="feat-item"><span class="seal">安</span><div><h4>多为自己想想</h4><p>不用什么事都扛着。我们长大了，你负责开心健康就好。</p></div></div>
+    </div>
+  </section>
+
+  <section class="closing"><div class="container">
+    <div class="closing-tag">FATHER'S DAY · 2026.06.21</div>
+    <h2>老爸<br><em>父亲节快乐</em></h2>
+    <div class="divider" style="margin:14px auto"></div>
+    <p class="sub">工作顺利继续发光 ✨<br>身体健康吃好睡好 💪<br>天天开心越活越年轻 🕶️<br><br>我们永远爱你 ❤️</p>
+    <div class="seal-row"><span class="seal">福</span><span class="seal">禄</span><span class="seal">寿</span><span class="seal">喜</span></div>
+  </section>
+
+  <footer class="footer"><p>父 亲 节 快 乐</p></footer>
+</div>
+
+<script>
+// ═══ Entry ═══
+var entryOverlay=document.getElementById('entry-overlay');
+document.getElementById('entryBtn').onclick=function(){entryOverlay.classList.add('off')};
+document.getElementById('backBtn').onclick=function(){entryOverlay.classList.remove('off')};
+
+// ═══ Custom Cursor (Sheep) ═══
+var cursor=document.getElementById('cursor');
+var mx=-100,my=-100,cx=-100,cy=-100;
+document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY});
+function animSheep(){cx+=(mx-cx)*.12;cy+=(my-cy)*.12;cursor.style.left=cx+'px';cursor.style.top=cy+'px';requestAnimationFrame(animSheep)}animSheep();
+// Hover - sheep gets bigger
+document.querySelectorAll('.card,.entry-btn,.flip-wrap,.back-btn').forEach(function(el){
+  el.addEventListener('mouseenter',function(){cursor.classList.add('hover')});
+  el.addEventListener('mouseleave',function(){cursor.classList.remove('hover')});
+});
+
+// ═══ Scroll Progress ═══
+var progressBar=document.getElementById('scrollProgress');
+window.addEventListener('scroll',function(){
+  var h=document.documentElement.scrollHeight-window.innerHeight;
+  var p=h>0?(window.pageYOffset/h)*100:0;
+  progressBar.style.width=p+'%';
+});
+
+// ═══ Parallax Mountains ═══
+var bg1=document.getElementById('bg1'),bg2=document.getElementById('bg2');
+window.addEventListener('scroll',function(){
+  var s=window.pageYOffset;
+  bg1.style.transform='translateY('+(s*.04)+'px)';
+  bg2.style.transform='translateY('+(s*.07)+'px)';
+});
+
+// ═══ Floating Ink Particles ═══
+var inkContainer=document.getElementById('inkContainer');
+for(var i=0;i<10;i++){
+  var p=document.createElement('div');p.className='ink-particle';
+  var size=30+Math.random()*80;
+  p.style.width=size+'px';p.style.height=size+'px';
+  p.style.left=Math.random()*100+'%';
+  p.style.animationDuration=(12+Math.random()*18)+'s';
+  p.style.animationDelay=(-Math.random()*15)+'s';
+  inkContainer.appendChild(p);
+}
+
+// ═══ 3D Tilt on Cards ═══
+document.querySelectorAll('.card').forEach(function(card){
+  card.classList.add('tilt-enabled');
+  card.addEventListener('mousemove',function(e){
+    var r=card.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width-.5;
+    var y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform='perspective(600px) rotateY('+(x*8)+'deg) rotateX('+(-y*8)+'deg) translateY(-4px)';
+  });
+  card.addEventListener('mouseleave',function(){card.style.transform=''});
+});
+
+// ═══ Stagger Reveal ═══
+var revealObs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e,i){
+    if(e.isIntersecting){
+      var delay=0;
+      if(e.target.closest('.bento')) delay=(Array.from(e.target.closest('.bento').children).indexOf(e.target))*80;
+      if(e.target.closest('.badge-grid')) delay=(Array.from(e.target.closest('.badge-grid').children).indexOf(e.target))*50;
+      if(e.target.closest('.care-grid')) delay=(Array.from(e.target.closest('.care-grid').children).indexOf(e.target))*100;
+      if(e.target.closest('.feat-list')) delay=(Array.from(e.target.closest('.feat-list').children).indexOf(e.target))*80;
+      if(e.target.closest('.stats-bar')) delay=(Array.from(e.target.closest('.stats-bar').children).indexOf(e.target))*120;
+      e.target.style.transitionDelay=delay+'ms';
+      e.target.style.opacity='1';
+      e.target.style.transform='translateY(0)';
+      revealObs.unobserve(e.target);
+    }
+  });
+},{threshold:.15});
+
+document.querySelectorAll('.bento .card, .badge-grid .card, .care-grid .card, .feat-list .feat-item, .stats-bar .stat-block, .flip-row .flip-wrap').forEach(function(el){
+  el.style.opacity='0';el.style.transform='translateY(40px)';el.style.transition='opacity .7s ease,transform .7s ease';
+  revealObs.observe(el);
+});
+</script>
+</body>
+</html>
